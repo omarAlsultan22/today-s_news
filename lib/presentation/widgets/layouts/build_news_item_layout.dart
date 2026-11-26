@@ -1,12 +1,12 @@
-import 'package:todays_news/presentation/widgets/build_snack_bar.dart';
 import 'package:todays_news/presentation/constants/ui_sizes.dart';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:todays_news/constants/app_colors.dart';
 import '../../../../data/models/article_Model.dart';
-import '../../../utils/image_helpers.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../constants/app_durations.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
+import '../../../utils/image_helpers.dart';
+import '../build_snack_bar.dart';
 import '../news_image.dart';
 
 
@@ -35,6 +35,7 @@ class BuildNewsItemLayout extends StatelessWidget {
         await launchUrl(uri, mode: LaunchMode.externalApplication).timeout(
             AppDurations.seconds);
       } else {
+        if(!context.mounted) return;
         _scaffoldMessenger(
             context: context,
             message: 'Could not launch $url',
@@ -42,6 +43,7 @@ class BuildNewsItemLayout extends StatelessWidget {
       }
     }
     catch (e) {
+      if(!context.mounted) return;
       _scaffoldMessenger(
           context: context,
           message: e.toString(),

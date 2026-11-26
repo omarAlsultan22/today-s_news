@@ -1,6 +1,6 @@
 import '../build_snack_bar.dart';
-import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:material_ui/material_ui.dart';
 import '../layouts/build_news_item_layout.dart';
 import '../../../data/models/article_Model.dart';
 import 'package:todays_news/data/config/news_config.dart';

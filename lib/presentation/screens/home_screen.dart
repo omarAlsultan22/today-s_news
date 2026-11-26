@@ -1,6 +1,6 @@
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../widgets/layouts/home_layout.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../providers/connectivity_provider.dart';
 import '../../../presentation/states/news_state.dart';

@@ -1,9 +1,9 @@
 import '../../constants/ui_icons.dart';
-import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../../mixins/debounce_mixin.dart';
 import '../../screens/search_screen.dart';
 import '../../../themes/screen_theme.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../../providers/connectivity_provider.dart';
 import 'package:todays_news/constants/app_colors.dart';
 import 'package:todays_news/presentation/constants/ui_sizes.dart';

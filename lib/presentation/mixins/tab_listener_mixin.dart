@@ -1,6 +1,6 @@
 import '../cubits/news_cubit.dart';
 import '../states/news_state.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 
 
 mixin TabListenerMixin<T extends StatefulWidget> on State<T> {

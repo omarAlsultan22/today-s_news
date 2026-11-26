@@ -1,5 +1,5 @@
 import 'base/app_exception.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import '../../../presentation/widgets/states/error_widgets/internet_unavailability.dart';
 
 

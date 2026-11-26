@@ -1,8 +1,8 @@
 import 'dart:async';
 import '../states/news_state.dart';
-import 'package:flutter/material.dart';
 import '../navigation/screen_items.dart';
 import '../mixins/error_handler_mixin.dart';
+import 'package:material_ui/material_ui.dart';
 import '../../data/models/category_data.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../providers/connectivity_provider.dart';

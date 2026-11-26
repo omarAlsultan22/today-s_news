@@ -1,7 +1,7 @@
 import 'package:todays_news/data/constants/data_strings.dart';
-import '../parsers/article_list_parser.dart';
 import '../../domain/repositories/articles_repository.dart';
 import '../../domain/data_sources/dio_helper.dart';
+import '../parsers/article_list_parser.dart';
 import '../constants/config_keys.dart';
 import '../models/article_Model.dart';
 import '../config/news_config.dart';

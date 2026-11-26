@@ -1,10 +1,10 @@
 import '../cubits/search_cubit.dart';
 import '../states/search_state.dart';
 import '../widgets/search_field.dart';
-import 'package:flutter/material.dart';
 import '../mixins/debounce_mixin.dart';
 import '../../di/service _locator.dart';
 import '../widgets/lists/list_builder.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../widgets/states/loading_state_widget.dart';
 

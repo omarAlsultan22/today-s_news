@@ -1,9 +1,9 @@
 import '../../cubits/news_cubit.dart';
 import '../../states/news_state.dart';
-import 'package:flutter/cupertino.dart';
 import '../../mixins/tab_listener_mixin.dart';
 import '../../widgets/lists/list_builder.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import '../../widgets/states/initial_state_widget.dart';
 import '../../widgets/states/loading_state_widget.dart';
 
