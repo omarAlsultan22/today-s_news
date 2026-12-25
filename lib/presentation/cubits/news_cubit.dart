@@ -93,7 +93,7 @@ class NewsCubit extends Cubit<NewsState> with ErrorHandlerMixin<NewsState>, Debo
     }
   }
 
-  Future<void> loadCurrentTabData(index) async {
+  Future<void> loadCurrentTabData(int index) async {
     if (!state.currentTabDataIsEmpty) return;
 
     final currentTabData = state.currentTabData;
@@ -111,6 +111,7 @@ class NewsCubit extends Cubit<NewsState> with ErrorHandlerMixin<NewsState>, Debo
         final newTabData = categoryData.copyWith(
             subState: const InitialState());
         emit(state.updateTab(index, newTabData));
+        print(categoryData.productsIsEmpty);
         return;
       }
 

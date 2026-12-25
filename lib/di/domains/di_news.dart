@@ -21,54 +21,71 @@ import '../../domain/use_cases/tab_use_cases/load_tab_data_use_case.dart';
 class NewsDependencies {
   static void register() {
     // Repositories
+    sl.registerLazySingleton<HiveRepository>(() =>
+        HiveArticlesRepository(
+            cacheHelper: sl<CacheHelper>(),
+            saveTimeStamp: sl<SaveTimeStamp>(),
+            hiveOperations: sl<HiveOperations>(),
+            storageValidity: sl<StorageValidity>()
+        ),
+    );
+
     sl.registerLazySingleton<ArticlesRepository>(() =>
         ApiArticlesRepository(
             dioHelper: sl<DioHelper>()
-        )
+        ),
+      instanceName: 'api',
     );
 
     sl.registerLazySingleton<ArticlesRepository>(() =>
         SearchRepository(
             dioHelper: sl<DioHelper>()
-        )
+        ),
+      instanceName: 'search',
     );
 
     sl.registerLazySingleton<ArticlesRepository>(() =>
         HiveArticlesRepository(
             cacheHelper: sl<CacheHelper>(),
             saveTimeStamp: sl<SaveTimeStamp>(),
-            storageValidity: sl<StorageValidity>(),
-            hiveOperations: sl<HiveOperations>()
-        ));
+            hiveOperations: sl<HiveOperations>(),
+            storageValidity: sl<StorageValidity>()
+        ),
+      instanceName: 'hive',
+    );
 
     sl.registerLazySingleton<ArticlesRepository>(() =>
         HybridArticlesRepository(
             localRepository: sl<HiveRepository>(),
-            apiRepository: sl<ArticlesRepository>(),
+            apiRepository: sl<ArticlesRepository>(instanceName: 'api'),
             connectivityProvider: sl<ConnectivityProvider>()
-        ));
+        ),
+      instanceName: 'hybrid',
+    );
 
     // UseCase
     sl.registerLazySingleton<LoadDataUseCase>(() =>
         LoadDataUseCase(
-            repository: sl<ArticlesRepository>(),
-            paginationHandler: sl<PaginationHandler>()
+            paginationHandler: sl<PaginationHandler>(),
+          repository: sl<ArticlesRepository>(instanceName: 'hybrid')
         ),
         instanceName: 'hybrid'
     );
 
     sl.registerLazySingleton<LoadDataUseCase>(() =>
         LoadDataUseCase(
-            repository: sl<ArticlesRepository>(),
-            paginationHandler: sl<PaginationHandler>()
+            paginationHandler: sl<PaginationHandler>(),
+          repository: sl<ArticlesRepository>(instanceName: 'search')
         ),
         instanceName: 'search'
     );
 
     sl.registerLazySingleton<UpdateDateUseCase>(() =>
         UpdateDateUseCase(
-            apiRepository: sl<ArticlesRepository>(),
-            localRepository: sl<HiveRepository>()));
+            localRepository: sl<HiveRepository>(),
+            apiRepository: sl<ArticlesRepository>(instanceName: 'api')
+        )
+    );
 
     // Cubit
     sl.registerFactory<NewsCubit>(() =>

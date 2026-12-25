@@ -10,13 +10,14 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/data_sources/remote/dio_helper_impl.dart';
 import '../../data/data_sources/local/cache_helper_impl.dart';
 import '../../data/data_sources/local/hive_operations_impl.dart';
+import 'package:todays_news/domain/use_cases/pagination_state_manager.dart';
 
 
 class CoreDependencies {
   static void register() {
     //providers
-    sl.registerLazySingleton<ConnectivityProvider>(() => ConnectivityProvider()
-    );
+    sl.registerLazySingleton<ConnectivityProvider>(() =>
+        ConnectivityProvider());
 
     //services
     sl.registerLazySingleton<DioHelper>(() => DioHelperImpl());
@@ -39,5 +40,7 @@ class CoreDependencies {
     sl.registerLazySingleton<HiveOperations>(() =>
         HiveOperationsImpl(cacheHelper: sl<CacheHelper>())
     );
+
+    sl.registerLazySingleton<PaginationHandler>(() => PaginationHandler());
   }
 }
